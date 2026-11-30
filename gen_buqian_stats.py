@@ -1517,6 +1517,11 @@ FORMAL_ATT_EXCLUDE_EMPS = {'zt0022056'}
 FORMAL_ATT_EXCLUDE_DATES = {('zt0021853', '2026-11-13'), ('zt0021853', '2026-11-16'), ('zt0021853', '2026-11-20'), ('zt0021853', '2026-11-23'), ('zt0022107', '2026-11-04'), ('zt0022107', '2026-11-05'), ('zt0022107', '2026-11-06'), ('zt0022107', '2026-11-09'), ('zt0022107', '2026-11-10')}
 # 正式工按(五级部门=仓库, 日期)整条剔除（分子分母全减）：用户 2026-11-26 指定 法国区 巴黎2号仓 11-24 全天正式工数据剔除。
 FORMAL_ATT_WH_DATE_EXCLUDE = {('巴黎2号仓', '2026-11-24')}
+# 正式工按(仓库,日期区间)白名单（异常改正常/及时,保留总数）：用户 2026-11-30 指定 温哥华2号仓/3号仓 11-23~25。
+FORMAL_ATT_WH_RANGE_WHITELIST = [
+    ('温哥华2号仓', '2026-11-23', '2026-11-25'),
+    ('温哥华3号仓', '2026-11-23', '2026-11-25'),
+]
 # 正式工「离职后整条剔除」(用户 2026-11-18): 工号->离职生效日, 该日(含)及之后整条考勤数据从分母剔除。
 # zt0023023 / Sen YANG / 法国区巴黎6号仓理货组: 2026-11-16(含)及之后已离职。
 FORMAL_ATT_LEAVE_FROM = {'zt0023023': '2026-11-16'}
@@ -1612,6 +1617,9 @@ def _build_formal_recs():
                 status = '正常'; is_abn = False; untimely = False
             # 指定日期白名单（用户 2026-10-22）：特定员工特定日期考勤算作及时确认（保留记录、计为正常）
             if (gong, d.strftime('%Y-%m-%d')) in FORMAL_ATT_DATE_WHITELIST:
+                status = '正常'; is_abn = False; untimely = False
+            # 按(仓库,日期区间)白名单（用户 2026-11-30 温哥华2/3仓11-23~25）：异常改正常/及时，保留总数
+            if any(wh == w and frm <= d.strftime('%Y-%m-%d') <= to for w, frm, to in FORMAL_ATT_WH_RANGE_WHITELIST):
                 status = '正常'; is_abn = False; untimely = False
             recs.append({
                 'major': major, 'region': region, 'wh': str(wh), 'grp': str(grp),
