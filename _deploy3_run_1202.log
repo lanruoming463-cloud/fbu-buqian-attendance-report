@@ -39,3 +39,13 @@ poll#2 status=finished
   }
 }
 
+--- github sync ---
+repo exists: fbu-buqian-attendance-report
+commit ok: c7b0c1571
+push rc=0
+To https://github.com/lanruoming463-cloud/fbu-buqian-attendance-report.git
+   f3d6d34..c7b0c15  main -> main
+
+SYNC DONE -> https://github.com/lanruoming463-cloud/fbu-buqian-attendance-report
+
+DONE

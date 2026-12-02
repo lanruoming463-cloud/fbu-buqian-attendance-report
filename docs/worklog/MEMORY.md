@@ -2,13 +2,13 @@
 
 ## 基础
 - 主产物：单体 HTML `补签流程_补签统计.html`（约 11.7MB）。payload：`formalAttPayload`（正式工，有日块+月块）、`attendPayload`（劳务工，仅日块，前端聚合成月）、`formalPayload`/`laborPayload`（补签率）。
-- 部署：`_deploy3.py`（妙搭 app_17cg3t4mvjm；自动触发 `_github_sync.py` 同步公开仓库 lanruoming463-cloud/fbu-buqian-attendance-report）。每次改动须更新 `COMMIT_MSG`（当前 V25.25 已部署）。
+- 部署：`_deploy3.py`（妙搭 app_17cg3t4mvjm；自动触发 `_github_sync.py` 同步公开仓库 lanruoming463-cloud/fbu-buqian-attendance-report）。每次改动须更新 `COMMIT_MSG`（当前 V25.26 已部署）。
 - 主体报表数据范围 2026-06/07/10；8-9月仅在独立 T+1 看板。T+1 日块已注入至 2026-11-27（正式工/劳务工日块末尾均 11-27；当前部署 V25.25）。
 - 体积红线：`att_excel` 不得进 HTML payload（曾致 54MB），gen 脚本已在追加 Excel 后 pop。
 
 ## 口径机制（ surgically 修改已发布 HTML，勿全量重跑 gen）
 ### 正式工剔除/白名单（语义严格区分）
-1. `FORMAL_ATT_DATE_WHITELIST`：异常改正常/计及时，**保留 total**，abnormal−1/untimely−1/normal+1，empIndex 删行。当前含原1+法国19+西班牙3+意大利3+11月手动若干+zt0022754/11-13、zt0023345/11-16（gen 8 条/_inject_1025 33 条口径，持续累加）。
+1. `FORMAL_ATT_DATE_WHITELIST`：异常改正常/计及时，**保留 total**，abnormal−1/untimely−1/normal+1，empIndex 删行。当前含原1+法国19+西班牙3+意大利3+11月手动若干+zt0022754/11-13、zt0023345/11-16（gen 8 条/_inject_1025 33 条口径，持续累加）；2026-12-02 新增 zt0018866/11-21、zt0023140/11-21、zt0019128/11-20（已入库修正）、zt0022434/11-30（数据未入库，仅规则待生效）。
 2. `FORMAL_ATT_EXCLUDE_DATES`：整条从分母剔除（total/normal/abnormal/untimely 全减）。含 zt0021853/11-13、11-16、11-20、11-23；Jie REN zt0022107 11-04/05/06/09/10。
 3. `FORMAL_ATT_LEAVE_FROM`：离职生效日起整条剔除，日期 `>=` 生效日。含 zt0023023→2026-11-16。
 4. `FORMAL_ATT_EXCLUDE_EMPS`（全期，zt0022056）/ `FORMAL_ATT_EXCLUDE_OCT`（zt0021903）/ `FORMAL_ATT_WH_EXCL`（加拿大区3仓 11-01~11-08 按仓白名单）。
