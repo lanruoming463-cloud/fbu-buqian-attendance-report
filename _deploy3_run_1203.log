@@ -1,0 +1,40 @@
+cred ok, user= 73070727 ...
+sprint/default tip = de2776a85
+reset ok at de2776a85
+commit ok: 119ca689d
+push rc=0
+To https://miaoda-git.feishu.cn/apaas4.0/-/t_vkCL6f1I/code_p6iBZnfLI6KD.git
+   de2776a..119ca68  HEAD -> sprint/default
+
+release-create rc=0
+stdout: {
+  "ok": true,
+  "identity": "user",
+  "data": {
+    "release_id": "7714893420519853312",
+    "status": "publishing",
+    "sync": false
+  }
+}
+
+stderr: 
+release_id = 7714893420519853312
+poll#1 status=finished
+{
+  "ok": true,
+  "identity": "user",
+  "data": {
+    "commit_id": "119ca689d7692957e766e79b481c8ccac5f71574",
+    "created_at": "1796263621000",
+    "creator": {
+      "email": "lanruoming@ztn.com",
+      "username": "蓝若铭"
+    },
+    "error_logs": [],
+    "online_url": "https://ztn.larkenterprise.com/page/RgGYm9pJkdaDGKafK8lc5pS1ntf",
+    "release_id": "7714893420519853312",
+    "status": "finished",
+    "updated_at": "1796263631000"
+  }
+}
+
