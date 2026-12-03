@@ -1534,6 +1534,13 @@ FORMAL_ATT_DATE_WHITELIST = {('zt0020906','2026-11-10'), ('zt0021580','2026-10-1
     ('zt0022766','2026-11-10'), ('zt0022976','2026-11-10'), ('zt0021413','2026-11-10'),
     # 用户 2026-12-02：4 人指定日期考勤异常不算异常（异常改正常/及时，保留 total）
     ('zt0018866','2026-11-21'), ('zt0023140','2026-11-21'), ('zt0019128','2026-11-20'), ('zt0022434','2026-11-30')}
+# 直接上级休假豁免白名单（用户 2026-12-03）：上级休假≤24h且员工考勤日期在休假区间内→异常改正常/及时，保留total。
+# 命中清单由休假流程-11月.xlsx + 花名册-11月.xlsx + 正式工不及时明细求交得到，固化在 JSON 真源文件。
+try:
+    with open(WS + r'\_leave_exempt_rules.json', encoding='utf-8') as _f:
+        FORMAL_LEAVE_EXEMPT = {(str(x[0]).strip(), str(x[1]).strip()) for x in json.load(_f)}
+except Exception:
+    FORMAL_LEAVE_EXEMPT = set()
 
 
 def _build_formal_recs():
@@ -1622,6 +1629,9 @@ def _build_formal_recs():
                 status = '正常'; is_abn = False; untimely = False
             # 按(仓库,日期区间)白名单（用户 2026-11-30 温哥华2/3仓11-23~25）：异常改正常/及时，保留总数
             if any(wh == w and frm <= d.strftime('%Y-%m-%d') <= to for w, frm, to in FORMAL_ATT_WH_RANGE_WHITELIST):
+                status = '正常'; is_abn = False; untimely = False
+            # 直接上级休假≤24h豁免（用户 2026-12-03）
+            if (gong, d.strftime('%Y-%m-%d')) in FORMAL_LEAVE_EXEMPT:
                 status = '正常'; is_abn = False; untimely = False
             recs.append({
                 'major': major, 'region': region, 'wh': str(wh), 'grp': str(grp),

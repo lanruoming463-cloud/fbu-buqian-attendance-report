@@ -2,7 +2,7 @@
 
 ## 基础
 - 主产物：单体 HTML `补签流程_补签统计.html`（约 11.7MB）。payload：`formalAttPayload`（正式工，有日块+月块）、`attendPayload`（劳务工，仅日块，前端聚合成月）、`formalPayload`/`laborPayload`（补签率）。
-- 部署：`_deploy3.py`（妙搭 app_17cg3t4mvjm；自动触发 `_github_sync.py` 同步公开仓库 lanruoming463-cloud/fbu-buqian-attendance-report）。每次改动须更新 `COMMIT_MSG`（当前 V25.27 已部署）。
+- 部署：`_deploy3.py`（妙搭 app_17cg3t4mvjm；自动触发 `_github_sync.py` 同步公开仓库 lanruoming463-cloud/fbu-buqian-attendance-report）。每次改动须更新 `COMMIT_MSG`（当前 V25.28 已部署）。
 - 主体报表数据范围 2026-06/07/10；8-9月仅在独立 T+1 看板。T+1 日块已注入至 2026-11-30（正式工/劳务工日块末尾均 11-30；当前部署 V25.27）。
 - 体积红线：`att_excel` 不得进 HTML payload（曾致 54MB），gen 脚本已在追加 Excel 后 pop。
 
@@ -24,7 +24,7 @@
 - ⚠️empIndex 各组 cap=50、**empCount 是全期真计数**：样本明细行数≠真实未确认数（如法国区11-10 样本176 vs 汇总198）。白名单改 sjqr 按汇总 δ，empIndex 只删存在的样本行，**empCount 不动**。
 - `LABOR_ATT_WH_GROUP_EXCLUDE`（按(仓,组,月)整条剔除，分子分母+全部指标都减）：含 ('杜塞尔多夫20号仓','GOFO组','2026-11')。⚠️此口径与白名单相反：用户 2026-11-19 最终明确 GOFO 组 11 月全月"分子分母都剔除"，故 11-16 原5人白名单已作废改为整条剔除。Top 全局榜须按各人当月贡献扣减（DE079490 全局ldk 7→6，10月月榜6不动）。
 - ⚠️致命坑：`attendPayload` 含 6/7/8/9 月共 61 个历史日块，**任何全量重建都会误删**。只能外科手术式修正：保历史日块/empIndex 不动，仅替换受影响日块、增量注入新日、按 delta 调 Top。
-- LA19（洛杉矶19号仓）夜班：专用文件 `exclude_la19=False`，其他文件 `True`；并非全确认，按实际 yqr−sjqr 处理。专用文件须 `read_only=False`。
+- LA19（洛杉矶19号仓）夜班：专用文件 `exclude_la19=False`，其他文件 `True`；并非全确认，按实际 yqr−sjqr 处理。专用文件须 `read_only=False`。典型：11-28/29 专用文件全确认，11-30 专用文件有 3 条未确认 / ldk 2（2026-12-03 并入）。
 
 ## 补签率（考勤为基）
 - 分母=考勤记录数，分子=补签完成且非客观原因。仅按月（days=[]，隐藏日/周）；图例宽度=补签率。
