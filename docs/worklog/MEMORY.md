@@ -2,8 +2,9 @@
 
 ## 基础
 - 主产物：单体 HTML `补签流程_补签统计.html`（约 11.7MB）。payload：`formalAttPayload`（正式工，有日块+月块）、`attendPayload`（劳务工，仅日块，前端聚合成月）、`formalPayload`/`laborPayload`（补签率）。
-- 部署：`_deploy3.py`（妙搭 app_17cg3t4mvjm；自动触发 `_github_sync.py` 同步公开仓库 lanruoming463-cloud/fbu-buqian-attendance-report）。每次改动须更新 `COMMIT_MSG`（当前 **V25.29** 已部署，release 7714953071066942654，GitHub 90e56c3）。
-- 主体报表数据范围 2026-06/07/10；8-9月仅在独立 T+1 看板。T+1 日块已注入至 2026-11-30（正式工/劳务工日块末尾均 11-30）。V25.29 后正式工月块 untimely 2100/timely 58521（原 2182/58439，休假豁免 82 条）。
+- 部署：`_deploy3.py`（妙搭 app_17cg3t4mvjm；自动触发 `_github_sync.py` 同步公开仓库 lanruoming463-cloud/fbu-buqian-attendance-report）。每次改动须更新 `COMMIT_MSG`（当前 **V25.32** 已部署，release 7715276253670132998，GitHub 1ea6b2b）。
+- 主体报表数据范围 2026-06/07/10；8-9月仅在独立 T+1 看板。T+1 日块已注入至 2026-12-01（正式工/劳务工日块末尾均 12-01）。V25.31 后正式工月块 untimely 2097/timely 58524（休假豁免 82 条 + zt0023278 三天白名单）。
+- **补签率看板 months 已扩至 06~11**（V25.32）：正式 11 月 60868/2737=4.5%、劳务 11 月 234478/44907=19.2%（考勤为基口径）。注入脚本 `_inject_buqian11.py`（复用 `_inject_buqian10` 函数但 exec 截断主流程；⚠️LA19 专用 T+1 文件须 pandas 读取，openpyxl read_only 会漏读 13385 行；11 月列名「姓名」非「员工名称」）。看板补签率与推送卡片补签率是**两套口径**（前者考勤为基=已补签人日÷考勤人日；后者补签流程为基=已完成单数÷应补签单数，澳洲 84.38%/46.61%），不可直接比。
 - 体积红线：`att_excel` 不得进 HTML payload（曾致 54MB），gen 脚本已在追加 Excel 后 pop。
 
 ## 口径机制（ surgically 修改已发布 HTML，勿全量重跑 gen）
