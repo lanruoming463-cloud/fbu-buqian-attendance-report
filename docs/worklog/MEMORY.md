@@ -2,7 +2,7 @@
 
 ## 基础
 - 主产物：单体 HTML `补签流程_补签统计.html`（约 11.7MB）。payload：`formalAttPayload`（正式工，有日块+月块）、`attendPayload`（劳务工，仅日块，前端聚合成月）、`formalPayload`/`laborPayload`（补签率）。
-- 部署：`_deploy3.py`（妙搭 app_17cg3t4mvjm；自动触发 `_github_sync.py` 同步公开仓库 lanruoming463-cloud/fbu-buqian-attendance-report）。每次改动须更新 `COMMIT_MSG`（当前 **V25.33** 已部署，release 7715280790368259254，GitHub 5687625）。
+- 部署：`_deploy3.py`（妙搭 app_17cg3t4mvjm；自动触发 `_github_sync.py` 同步公开仓库 lanruoming463-cloud/fbu-buqian-attendance-report）。每次改动须更新 `COMMIT_MSG`（当前 **V25.34** 已部署，release 7715397155485207736，GitHub 3121ca2）。
 - 主体报表数据范围 2026-06/07/10；8-9月仅在独立 T+1 看板。T+1 日块已注入至 2026-12-02（正式工/劳务工日块末尾均 12-02）；12-01 劳务日块已含洛杉矶19号仓专用文件（yqr 4707/unc 121/ldk 14）。V25.31 后正式工月块 untimely 2097/timely 58524（休假豁免 82 条 + zt0023278 三天白名单）。
 - **补签率看板 months 已扩至 06~11**（V25.32）：正式 11 月 60868/2737=4.5%、劳务 11 月 234478/44907=19.2%（考勤为基口径）。注入脚本 `_inject_buqian11.py`（复用 `_inject_buqian10` 函数但 exec 截断主流程；⚠️LA19 专用 T+1 文件须 pandas 读取，openpyxl read_only 会漏读 13385 行；11 月列名「姓名」非「员工名称」）。看板补签率与推送卡片补签率**已统一为考勤为基**（V25.33：`_push_rate_card.buqian_region` 改从 formalPayload/laborPayload 11月 detail 按区域聚合，字段 `已完成`/`total`，正式 HRBP 部并入对应区域，显示 1 位小数）；卡片 Top10 榜单仍是补签单数（另一指标）。旧口径（补签流程为基=已完成单数÷应补签单数，澳洲 84.38%/46.61%）已废弃。
 - 体积红线：`att_excel` 不得进 HTML payload（曾致 54MB），gen 脚本已在追加 Excel 后 pop。
@@ -27,6 +27,10 @@
 - `LABOR_ATT_WH_GROUP_EXCLUDE`（按(仓,组,月)整条剔除，分子分母+全部指标都减）：含 ('杜塞尔多夫20号仓','GOFO组','2026-11')。⚠️此口径与白名单相反：用户 2026-11-19 最终明确 GOFO 组 11 月全月"分子分母都剔除"，故 11-16 原5人白名单已作废改为整条剔除。Top 全局榜须按各人当月贡献扣减（DE079490 全局ldk 7→6，10月月榜6不动）。
 - ⚠️致命坑：`attendPayload` 含 6/7/8/9 月共 61 个历史日块，**任何全量重建都会误删**。只能外科手术式修正：保历史日块/empIndex 不动，仅替换受影响日块、增量注入新日、按 delta 调 Top。
 - LA19（洛杉矶19号仓）夜班：专用文件 `exclude_la19=False`，其他文件 `True`；并非全确认，按实际 yqr−sjqr 处理。专用文件须 `read_only=False`。典型：11-28/29 专用文件全确认，11-30 专用文件有 3 条未确认 / ldk 2（2026-12-03 并入）。
+
+## ⚠️T+1 注入必须同时维护 months（V25.34 教训）
+- **跨新月份注入日块时必须往 `formalAttPayload.months`/`attendPayload.months` 追加该月**，否则按天/按月下拉无该月分组（前端 renderPicker/toggleGenDropdownShared/toggleAttendDropdownShared 三处均遍历 months 渲染）。同时补建 `topEmpIndexM['该月']`（正式工 untimely min_val=3；劳务工 unc/ldk）。12 月已补：`_fix_dec_months.py`（脚本含对账+全 key 零改动校验，可作后续月份模板）。按月模式聚合安全：renderGen 有 `ADATA[genSel] ? [genSel] : AD.filter(...)` 兜底、attRange 按 days 前缀过滤，考勤 payload 无 12 月月块也正确。补签率 payload months 不含 12 月（补签流程源未提供）。
+- playwright 验证：python playwright 1.65.2 + 本机 Chrome `executable_path`（ms-playwright 无 chromium headless）；`.card` 选择器会抓到隐藏视图卡片，须限定容器。
 
 ## 补签率（考勤为基）
 - 分母=考勤记录数，分子=补签完成且非客观原因。仅按月（days=[]，隐藏日/周）；图例宽度=补签率。
