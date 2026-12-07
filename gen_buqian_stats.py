@@ -1535,7 +1535,11 @@ FORMAL_ATT_DATE_WHITELIST = {('zt0020906','2026-11-10'), ('zt0021580','2026-10-1
     # 用户 2026-12-02：4 人指定日期考勤异常不算异常（异常改正常/及时，保留 total）
     ('zt0018866','2026-11-21'), ('zt0023140','2026-11-21'), ('zt0019128','2026-11-20'), ('zt0022434','2026-11-30'),
     # 用户 2026-12-03：zt0023278 Jiatong CAI（法国区）11-02/03/29 考勤异常剔除算及时
-    ('zt0023278','2026-11-02'), ('zt0023278','2026-11-03'), ('zt0023278','2026-11-29')}
+    ('zt0023278','2026-11-02'), ('zt0023278','2026-11-03'), ('zt0023278','2026-11-29'),
+    # 2026-12-07: IQBAL NASIR zt0022053 12-03/12-04, SHAO SHENGZHU zt0021992 12-02 attendance anomaly whitelist (keep total, normal+timely)
+    ('zt0022053','2026-12-03'), ('zt0022053','2026-12-04'), ('zt0021992','2026-12-02')}
+# 2026-12-07: ALFIO D'URSO zt0022348 whole Dec 2026 attendance anomaly whitelist
+FORMAL_ATT_MONTH_WHITELIST = {('zt0022348','2026-12')}
 # 直接上级休假豁免白名单（用户 2026-12-03）：上级休假≤24h且员工考勤日期在休假区间内→异常改正常/及时，保留total。
 # 命中清单由休假流程-11月.xlsx + 花名册-11月.xlsx + 正式工不及时明细求交得到，固化在 JSON 真源文件。
 try:
@@ -1628,6 +1632,8 @@ def _build_formal_recs():
                 status = '正常'; is_abn = False; untimely = False
             # 指定日期白名单（用户 2026-10-22）：特定员工特定日期考勤算作及时确认（保留记录、计为正常）
             if (gong, d.strftime('%Y-%m-%d')) in FORMAL_ATT_DATE_WHITELIST:
+                status = '正常'; is_abn = False; untimely = False
+            if (gong, d.strftime('%Y-%m')) in FORMAL_ATT_MONTH_WHITELIST:
                 status = '正常'; is_abn = False; untimely = False
             # 按(仓库,日期区间)白名单（用户 2026-11-30 温哥华2/3仓11-23~25）：异常改正常/及时，保留总数
             if any(wh == w and frm <= d.strftime('%Y-%m-%d') <= to for w, frm, to in FORMAL_ATT_WH_RANGE_WHITELIST):
