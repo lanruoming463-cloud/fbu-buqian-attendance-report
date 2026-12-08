@@ -1537,7 +1537,9 @@ FORMAL_ATT_DATE_WHITELIST = {('zt0020906','2026-11-10'), ('zt0021580','2026-10-1
     # 用户 2026-12-03：zt0023278 Jiatong CAI（法国区）11-02/03/29 考勤异常剔除算及时
     ('zt0023278','2026-11-02'), ('zt0023278','2026-11-03'), ('zt0023278','2026-11-29'),
     # 2026-12-07: IQBAL NASIR zt0022053 12-03/12-04, SHAO SHENGZHU zt0021992 12-02 attendance anomaly whitelist (keep total, normal+timely)
-    ('zt0022053','2026-12-03'), ('zt0022053','2026-12-04'), ('zt0021992','2026-12-02')}
+    ('zt0022053','2026-12-03'), ('zt0022053','2026-12-04'), ('zt0021992','2026-12-02'),
+    # 2026-12-08: SULUN FUNG zt0018937 (Canada Toronto-8 picking) 12-01/02/03 attendance anomaly whitelist
+    ('zt0018937','2026-12-01'), ('zt0018937','2026-12-02'), ('zt0018937','2026-12-03')}
 # 2026-12-07: ALFIO D'URSO zt0022348 whole Dec 2026 attendance anomaly whitelist
 FORMAL_ATT_MONTH_WHITELIST = {('zt0022348','2026-12')}
 # 直接上级休假豁免白名单（用户 2026-12-03）：上级休假≤24h且员工考勤日期在休假区间内→异常改正常/及时，保留total。
