@@ -1523,6 +1523,11 @@ FORMAL_ATT_WH_RANGE_WHITELIST = [
     ('温哥华2号仓', '2026-11-23', '2026-11-25'),
     ('温哥华3号仓', '2026-11-23', '2026-11-25'),
 ]
+# 正式工按(区域,日期)白名单：该区域该日全部考勤记录不算异常（异常改正常/计及时，保留 total）。
+# 用户 2026-12-16：休斯顿区 2026-12-12 全天不算异常。
+FORMAL_ATT_REGION_DATE_WHITELIST = {
+    ('休斯顿区', '2026-12-12'),
+}
 # 正式工「离职后整条剔除」(用户 2026-11-18): 工号->离职生效日, 该日(含)及之后整条考勤数据从分母剔除。
 # zt0023023 / Sen YANG / 法国区巴黎6号仓理货组: 2026-11-16(含)及之后已离职。
 FORMAL_ATT_LEAVE_FROM = {'zt0023023': '2026-11-16'}
@@ -1640,6 +1645,9 @@ def _build_formal_recs():
                 status = '正常'; is_abn = False; untimely = False
             # 按(仓库,日期区间)白名单（用户 2026-11-30 温哥华2/3仓11-23~25）：异常改正常/及时，保留总数
             if any(wh == w and frm <= d.strftime('%Y-%m-%d') <= to for w, frm, to in FORMAL_ATT_WH_RANGE_WHITELIST):
+                status = '正常'; is_abn = False; untimely = False
+            # 按(区域,日期)白名单（用户 2026-12-16 休斯顿区12-12）：异常改正常/及时，保留总数
+            if (region, d.strftime('%Y-%m-%d')) in FORMAL_ATT_REGION_DATE_WHITELIST:
                 status = '正常'; is_abn = False; untimely = False
             # 直接上级休假≤24h豁免（用户 2026-12-03）
             if (gong, d.strftime('%Y-%m-%d')) in FORMAL_LEAVE_EXEMPT:

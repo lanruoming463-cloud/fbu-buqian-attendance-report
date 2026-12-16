@@ -82,6 +82,11 @@ FORMAL_ATT_WH_RANGE_WHITELIST = [
     ('温哥华2号仓', '2026-11-23', '2026-11-25'),
     ('温哥华3号仓', '2026-11-23', '2026-11-25'),
 ]
+# 正式工按(区域,日期)白名单：该区域该日全部考勤记录不算异常（异常改正常/计及时，保留 total）。
+# 用户 2026-12-16：休斯顿区 2026-12-12 全天不算异常。
+FORMAL_ATT_REGION_DATE_WHITELIST = {
+    ('休斯顿区', '2026-12-12'),
+}
 # 西班牙区 7 人加班/串岗不及时豁免（用户 2026-12-03 指定）：
 # SHAO SHENGZHU(zt0021992) / YI YUNPENG(zt0021433) = 11月全月；
 # CHEN BENXIN(zt0021093) / CHEN CHEN(zt0021095) / LEI DONGLAI(zt0022284) / LIN KAI(zt0019897) / CHEN PENG(zt0021580) = 11-21~11-30。
@@ -217,6 +222,8 @@ def build_formal_recs(path):
             status = '正常'; is_abn = False; untimely = False
         if any(wh == w and frm <= d.strftime('%Y-%m-%d') <= to for w, frm, to in FORMAL_ATT_WH_RANGE_WHITELIST):
             status = '正常'; is_abn = False; untimely = False  # 按(仓,日期区间)白名单（用户 2026-11-30 温哥华2/3仓11-23~25）
+        if (region, d.strftime('%Y-%m-%d')) in FORMAL_ATT_REGION_DATE_WHITELIST:
+            status = '正常'; is_abn = False; untimely = False  # 按(区域,日期)白名单（用户 2026-12-16 休斯顿区12-12）
         if (gong, d.strftime('%Y-%m-%d')) in FORMAL_LEAVE_EXEMPT:
             status = '正常'; is_abn = False; untimely = False  # 直接上级休假≤24h豁免（用户 2026-12-03）
         ds = d.strftime('%Y-%m-%d'); ym = d.strftime('%Y-%m')
