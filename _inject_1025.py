@@ -52,6 +52,8 @@ FORMAL_ATT_EXCLUDE_EMPS = {'zt0022056'}
 # （total/normal/abnormal/untimely 全不计，与 FORMAL_ATT_DATE_WHITELIST 的"保留总数计正常"口径不同）。
 # zt0021853 / Ullah Asad / 意大利区米兰1号仓拣货组：2026-11-13（已注入）、2026-11-16（待注入，届时自动生效）。
 FORMAL_ATT_EXCLUDE_DATES = {('zt0021853', '2026-11-13'), ('zt0021853', '2026-11-16'), ('zt0021853', '2026-11-20'), ('zt0021853', '2026-11-23'), ('zt0022107', '2026-11-04'), ('zt0022107', '2026-11-05'), ('zt0022107', '2026-11-06'), ('zt0022107', '2026-11-09'), ('zt0022107', '2026-11-10'), ('zt0023211', '2026-12-08')}  # 2026-12-17 Romain POUSSET 法国区巴黎5号仓入库组 12-08 缺少首打卡和末打卡 整条剔除(分子分母都减)
+# 2026-12-21 Šimek David zt0021912 捷克区卡派组 2026-12 整月整条剔除(分子分母全减): FORMAL_ATT_EXCLUDE_MONTHS = {('zt0021912','2026-12')}
+FORMAL_ATT_EXCLUDE_MONTHS = {('zt0021912','2026-12')}
 # 正式工按(五级部门=仓库, 日期)整条剔除（分子分母全减）：用户 2026-11-26 指定 法国区 巴黎2号仓 11-24 全天正式工数据剔除。
 FORMAL_ATT_WH_DATE_EXCLUDE = {('巴黎2号仓', '2026-11-24')}
 # 正式工「离职后整条剔除」(用户 2026-11-18): 工号->离职生效日, 该日(含)及之后整条考勤数据从分母剔除。
@@ -188,6 +190,8 @@ def build_formal_recs(path):
         if gong in FORMAL_ATT_EXCLUDE_EMPS:
             continue
         if (gong, d.strftime('%Y-%m-%d')) in FORMAL_ATT_EXCLUDE_DATES:
+            continue
+        if (gong, d.strftime('%Y-%m')) in FORMAL_ATT_EXCLUDE_MONTHS:  # 按(工号,月)整条剔除（用户 2026-12-21 zt0021912 12月）
             continue
         if (wh, d.strftime('%Y-%m-%d')) in FORMAL_ATT_WH_DATE_EXCLUDE:  # 按(仓,日期)整条剔除（用户 2026-11-26 巴黎2号仓11-24）
             continue
