@@ -1,0 +1,41 @@
+# -*- coding: utf-8 -*-
+"""探查 12-18 三份源文件日期分布 + 确认 V25.50 基线备份。"""
+import json
+from collections import Counter
+import pandas as pd
+import _inject_1025 as I25
+
+WS = r"C:/Users/zt25337/WorkBuddy/2026-08-20-09-25-58"
+FORMAL = r"D:/Documents/Desktop/AI做每月人力数据/T+1确认及时性/正式工/12月/正式工-考勤记录-12.18-及时性.xlsx"
+LABOR  = r"D:/Documents/Desktop/AI做每月人力数据/T+1确认及时性/劳务工/12月/劳务工-考勤记录-12.18-及时性（不含洛杉矶19号仓）.xlsx"
+LA19   = r"D:/Documents/Desktop/AI做每月人力数据/T+1确认及时性/劳务工/12月/劳务工-考勤记录-12.17-及时性（仅洛杉矶19号仓）.xlsx"
+
+print("===== FORMAL 12.18 =====")
+df = pd.read_excel(FORMAL, sheet_name='考勤记录')
+dd = pd.to_datetime(df['考勤日期'], errors='coerce')
+print("all dates:", dict(sorted(Counter(dd.dt.strftime('%Y-%m-%d')).items())))
+frecs, fu = I25.build_formal_recs(FORMAL)
+print("build dates:", dict(sorted(Counter(r['date'] for r in frecs).items())), "untimely:", len(fu))
+print("zt0021912 hits:", [(r['date'], r['normal'], r['abnormal'], r['untimely']) for r in frecs if r['gong']=='zt0021912'])
+
+print("\n===== LABOR non-LA19 12.18 =====")
+lrecs, lu = I25.read_labor_recs(LABOR, exclude_la19=True, read_only=True)
+print("raw dates:", dict(sorted(Counter(r['date'] for r in lrecs).items())))
+print("rows:", len(lrecs), "LA19 rows:", sum(1 for r in lrecs if r['wh']==I25.LA19_WH))
+
+print("\n===== LA19 专用 12.17 =====")
+a, au = I25.read_labor_recs(LA19, exclude_la19=False, read_only=False)
+la = [r for r in a if r['wh']==I25.LA19_WH]
+print("LA19 dates:", dict(sorted(Counter(r['date'] for r in la).items())))
+print("LA19 rows:", len(la), "unc:", sum(r['yqr']-r['sjqr'] for r in la), "ldk:", sum(r['ldk'] for r in la))
+
+print("\n===== V25.50 基线备份核对 =====")
+b = WS + "/补签流程_补签统计_pre_simek_dec.html"
+html = open(b, encoding='utf-8').read()
+pre = "const formalAttPayload = "; i = html.find(pre); nl = html.find("\n", i)
+fp = json.loads(html[i:nl][len(pre):].rstrip().rstrip(";"))
+print("days tail:", fp['days'][-3:])
+print("12-01 total:", fp['data']['2026-12-01']['total'])
+print("12-17 total:", fp['data']['2026-12-17']['total'])
+emp = [r for rows in fp['empIndex'].values() for r in rows if r[1]=='zt0021912']
+print("empIndex zt0021912:", emp)
