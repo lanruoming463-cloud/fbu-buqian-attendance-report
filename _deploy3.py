@@ -103,7 +103,7 @@ if p.returncode != 0:
 log('reset ok at', head[:9])
 
 # ---- 5. 覆盖 index.html + commit（commit 信息按需修改） ----
-COMMIT_MSG = 'V25.54 (2026-12-23): 正式工整条剔除(分子分母都减) GAO HE zt0021832 欧洲区|意大利区|管培组|部门直属 2026-12-21(含)及之后. 源12.19-12.21命中: 12-19/12-20 normal各1条保留, 12-21 abnormal+untimely 1条(缺少首打卡和末打卡)剔除. 12-21日块 total 2080->2079/abnormal 370->369/untimely 86->85/normal 1710不变/timely 1994不变; 欧洲区major 1109->1108/230->229/67->66; 意大利区detail 41->40/5->4/2->1; 管培组wh与部门直属grp 5->4/2->1/2->1(untimely仍1,节点保留). empIndex仅删12-21一行, 12-02/12-10/11-28/11-29历史行保留; Top榜无命中. 四处真源 FORMAL_ATT_LEAVE_FROM 增加 zt0021832:2026-12-21, 源重算验证12-21为0条, py_compile四文件通过. 12月累计正式 43232/1541/96.44%, 12-21当天95.91%. 其他141日块/历史月块/months零改动, playwright通过(按天/按月/下拉/JS none).'
+COMMIT_MSG = 'V25.55 (2026-12-23): 正式工区域级白名单(不算异常, 保留total) 捷克区HRBP部 2026-12-21. 源12-21该区5条: 原normal3/abnormal2/untimely1(Wang Ya zt18666 缺少首打卡; 另Chen Yawen zt0021567 早退untimely0, Guo Yanlin zt0022686 缺少首打卡和末打卡untimely0). 白名单后 normal5/abnormal0/untimely0. 12-21日块 total 2079不变, normal 1710->1712, abnormal 369->367, untimely 85->84, timely 1994->1995, 当天及时率95.96%; FBU HRBP Dept. major 67/53/14/2->67/55/12/1; 捷克区HRBP部 detail 5/3/2/1/4->5/5/0/0/5, 部门直属warehouse/group节点untimely归零移除; empIndex删1行(Wang Ya 12-21), Top无命中. 四处真源 FORMAL_ATT_REGION_DATE_WHITELIST 增加 捷克区HRBP部/2026-12-21, 源重算5/5/0/0, py_compile四文件通过. 12月累计正式 43232/1540/96.44%, 其他141日块/历史月块/months零改动, playwright通过(按天/按月/下拉/JS none).'
 shutil.copyfile(HTML, os.path.join(REPO, 'index.html'))
 run([GIT, 'add', '-A'], cwd=REPO)
 p = run([GIT, 'status', '--porcelain'], cwd=REPO)

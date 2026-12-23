@@ -86,6 +86,7 @@ FORMAL_ATT_WH_RANGE_WHITELIST = [
 # 用户 2026-12-16：休斯顿区 2026-12-12 全天不算异常。
 FORMAL_ATT_REGION_DATE_WHITELIST = {
     ('休斯顿区', '2026-12-12'),
+    ('捷克区HRBP部', '2026-12-21'),  # 2026-12-23 用户: 捷克12-21 HRBP部考勤异常不算异常(白名单, 保留total)
 }
 # 西班牙区 7 人加班/串岗不及时豁免（用户 2026-12-03 指定）：
 # SHAO SHENGZHU(zt0021992) / YI YUNPENG(zt0021433) = 11月全月；
