@@ -103,7 +103,7 @@ if p.returncode != 0:
 log('reset ok at', head[:9])
 
 # ---- 5. 覆盖 index.html + commit（commit 信息按需修改） ----
-COMMIT_MSG = 'V25.53 (2026-12-23): T+1 12-19~12-21 三日增量注入 + LA19 12-18 并入 + 异常表5条CONFIRM. (A)正式工 12-19/20/21 新日块: total 2068/2067/2080, untimely 35/29/88(异常应用后35/26/86), timely 2033/2038/1992(应用后2033/2041/1994); (B)劳务非LA19 12-19/20/21: yqr 5207/4376/7353, unconfirmed 22/18/833, ldk 3/6/23; (C)LA19 12-18 并入现有日块(402行/unc0/ldk1): yqr 7663->8065, sjqr 7584->7986, ldk 3->4, unconfirmed 79不变, 仓库/组归零节点不保留; (D)异常表幂等应用5条CONFIRM: zt0018175/12-20, zt0021544/12-20, zt19575/12-20, zt0018790/12-21, zt0018175/12-21. 12月累计: 正式 43233/1542/96.43%, 劳务 141082/10888/92.28%. 历史日块/月块/历史月榜/months零改动, zt0021912仅12-17剔除保留. 校验全过(自洽/历史零改动/playwright按天+按月+下拉/JS none).'
+COMMIT_MSG = 'V25.54 (2026-12-23): 正式工整条剔除(分子分母都减) GAO HE zt0021832 欧洲区|意大利区|管培组|部门直属 2026-12-21(含)及之后. 源12.19-12.21命中: 12-19/12-20 normal各1条保留, 12-21 abnormal+untimely 1条(缺少首打卡和末打卡)剔除. 12-21日块 total 2080->2079/abnormal 370->369/untimely 86->85/normal 1710不变/timely 1994不变; 欧洲区major 1109->1108/230->229/67->66; 意大利区detail 41->40/5->4/2->1; 管培组wh与部门直属grp 5->4/2->1/2->1(untimely仍1,节点保留). empIndex仅删12-21一行, 12-02/12-10/11-28/11-29历史行保留; Top榜无命中. 四处真源 FORMAL_ATT_LEAVE_FROM 增加 zt0021832:2026-12-21, 源重算验证12-21为0条, py_compile四文件通过. 12月累计正式 43232/1541/96.44%, 12-21当天95.91%. 其他141日块/历史月块/months零改动, playwright通过(按天/按月/下拉/JS none).'
 shutil.copyfile(HTML, os.path.join(REPO, 'index.html'))
 run([GIT, 'add', '-A'], cwd=REPO)
 p = run([GIT, 'status', '--porcelain'], cwd=REPO)
