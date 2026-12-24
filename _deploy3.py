@@ -103,7 +103,7 @@ if p.returncode != 0:
 log('reset ok at', head[:9])
 
 # ---- 5. 覆盖 index.html + commit（commit 信息按需修改） ----
-COMMIT_MSG = 'V25.55 (2026-12-23): 正式工区域级白名单(不算异常, 保留total) 捷克区HRBP部 2026-12-21. 源12-21该区5条: 原normal3/abnormal2/untimely1(Wang Ya zt18666 缺少首打卡; 另Chen Yawen zt0021567 早退untimely0, Guo Yanlin zt0022686 缺少首打卡和末打卡untimely0). 白名单后 normal5/abnormal0/untimely0. 12-21日块 total 2079不变, normal 1710->1712, abnormal 369->367, untimely 85->84, timely 1994->1995, 当天及时率95.96%; FBU HRBP Dept. major 67/53/14/2->67/55/12/1; 捷克区HRBP部 detail 5/3/2/1/4->5/5/0/0/5, 部门直属warehouse/group节点untimely归零移除; empIndex删1行(Wang Ya 12-21), Top无命中. 四处真源 FORMAL_ATT_REGION_DATE_WHITELIST 增加 捷克区HRBP部/2026-12-21, 源重算5/5/0/0, py_compile四文件通过. 12月累计正式 43232/1540/96.44%, 其他141日块/历史月块/months零改动, playwright通过(按天/按月/下拉/JS none).'
+COMMIT_MSG = 'V25.56 (2026-12-24): T+1 12-22 增量注入 + LA19 12-19~12-21 三日并入 + 异常表1条EXCLUDE. (A)正式工 12-22 新日块(源2172行/计入2078, 异常应用前 untimely92/timely1986); (B)劳务非LA19 12-22 新日块(7535行/未确认611/ldk21); (C)LA19 12-19/20/21 并入现有日块(332/347/392行, unc全0, ldk 0/1/0): yqr 5207->5539/4376->4723/7353->7745, ldk 3/6->7/23, unconfirmed 22/18/833不变, 仓库/组归零节点不保留; (D)异常表幂等应用1条EXCLUDE: zt20297/12-22 员工无故缺勤, 12-22正式 total 2078->2077/abnormal 412->411/untimely 92->91/timely1986不变, 当天及时率95.62%. 12月累计: 正式 45309/1631/96.40%, 劳务 149688/11499/92.32%. 历史日块/月块/历史月榜/months零改动, zt0021832与捷克区HRBP部12-21白名单规则保持. 校验全过(自洽/历史零改动/playwright按天+按月+下拉/JS none).'
 shutil.copyfile(HTML, os.path.join(REPO, 'index.html'))
 run([GIT, 'add', '-A'], cwd=REPO)
 p = run([GIT, 'status', '--porcelain'], cwd=REPO)
