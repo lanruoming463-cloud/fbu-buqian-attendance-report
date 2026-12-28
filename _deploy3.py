@@ -103,7 +103,7 @@ if p.returncode != 0:
 log('reset ok at', head[:9])
 
 # ---- 5. 覆盖 index.html + commit（commit 信息按需修改） ----
-COMMIT_MSG = 'V25.57 (2026-12-25): T+1 12-23 增量注入 + LA19 12-22 并入. (A)正式工 12-23 新日块(源2173行/计入2079, untimely108/timely1971, 及时率94.81%); (B)劳务非LA19 12-23 新日块(6641行/未确认709/ldk28); (C)LA19 12-22 并入现有日块(389行/unc0/ldk1): yqr 7535->7924, sjqr 6924->7313, ldk 21->22, unconfirmed 611不变, 仓库/组归零节点不保留. 异常表幂等重跑0条新增应用. 12月累计: 正式 47388/1739/96.33%, 劳务 156718/12208/92.21%. 历史日块/月块/历史月榜/months零改动, zt0021832整条剔除与捷克区HRBP部12-21白名单保持. 校验全过(自洽/历史零改动/playwright按天+按月+下拉/JS none).'
+COMMIT_MSG = 'V25.58 (2026-12-28): T+1 12-24 增量注入 + LA19 12-23 并入 + 截止12-24各区报表. (A)正式工 12-24 新日块(源2175行/计入2081, untimely120/timely1961, 及时率94.23%); (B)劳务非LA19 12-24 新日块(6173行/未确认1484/ldk38); (C)LA19 12-23 并入现有日块(387行/unc4/ldk1): yqr 6641->7028, sjqr 5932->6315, ldk 28->29, unconfirmed 709->713, 洛杉矶19号仓(TT) warehouse节点按实际unc4保留. 异常表幂等重跑0条新增应用(12-24的7条CONFIRM均无匹配empIndex行). 12月累计: 正式 49469/1859/96.24%, 劳务 163278/13696/91.61%, 整体 92.7%(197192/212747). 历史日块/月块/历史月榜/months零改动, zt0021832整条剔除与捷克区HRBP部12-21白名单保持. 校验全过(自洽/历史零改动/playwright按天+按月+下拉/JS none).'
 shutil.copyfile(HTML, os.path.join(REPO, 'index.html'))
 run([GIT, 'add', '-A'], cwd=REPO)
 p = run([GIT, 'status', '--porcelain'], cwd=REPO)
