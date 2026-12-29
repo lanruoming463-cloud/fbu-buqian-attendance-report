@@ -103,7 +103,7 @@ if p.returncode != 0:
 log('reset ok at', head[:9])
 
 # ---- 5. 覆盖 index.html + commit（commit 信息按需修改） ----
-COMMIT_MSG = 'V25.58 (2026-12-28): T+1 12-24 增量注入 + LA19 12-23 并入 + 截止12-24各区报表. (A)正式工 12-24 新日块(源2175行/计入2081, untimely120/timely1961, 及时率94.23%); (B)劳务非LA19 12-24 新日块(6173行/未确认1484/ldk38); (C)LA19 12-23 并入现有日块(387行/unc4/ldk1): yqr 6641->7028, sjqr 5932->6315, ldk 28->29, unconfirmed 709->713, 洛杉矶19号仓(TT) warehouse节点按实际unc4保留. 异常表幂等重跑0条新增应用(12-24的7条CONFIRM均无匹配empIndex行). 12月累计: 正式 49469/1859/96.24%, 劳务 163278/13696/91.61%, 整体 92.7%(197192/212747). 历史日块/月块/历史月榜/months零改动, zt0021832整条剔除与捷克区HRBP部12-21白名单保持. 校验全过(自洽/历史零改动/playwright按天+按月+下拉/JS none).'
+COMMIT_MSG = 'V25.59 (2026-12-29): 重复日期覆盖式注入(取用户最新) + 12-25 新增 + 截止12-25各区报表. (A)正式工 12-24 覆盖(2081/untimely120 -> 2082/untimely64/timely2018, 及时率96.92%) + 12-25 新增(2081/untimely33/timely2048, 98.41%); (B)劳务非LA19 12-24 覆盖(6173/unc1484/ldk38 -> 6989/unc529/ldk5) + 12-25 新增(2774/unc17/ldk0); (C)LA19 12-23 覆盖(387/unc4/ldk1 -> 386/unc0/ldk0, 12-23劳务 yqr7028->7027, sjqr6315->6318, unc713->709, ldk29->28, LA19 warehouse节点移除) + 12-24 并入(312/unc0/ldk0, 12-24劳务 yqr7301/unc529/ldk5无双计). 精确扣除旧日块/empIndex/empCount/topEmpIndex/topEmpIndexM后重建, 历史日块/月块/历史月榜/months零改动, zt0021832整条剔除与捷克区HRBP部12-21白名单保持. 异常表幂等重跑0条新增应用(12-24的7条CONFIRM在新源中已转及时). 12月累计: 正式 51551/1836/96.44%, 劳务 167179/12754/92.37%, 整体 93.3%(204140/218730). 校验全过(自洽/历史零改动/无双计/playwright按天+按月+下拉/JS none).'
 shutil.copyfile(HTML, os.path.join(REPO, 'index.html'))
 run([GIT, 'add', '-A'], cwd=REPO)
 p = run([GIT, 'status', '--porcelain'], cwd=REPO)
